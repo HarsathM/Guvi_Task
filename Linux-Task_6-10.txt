@@ -1,0 +1,207 @@
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host proto kernel_lo
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc mq state UP group default qlen 1000
+    link/ether 00:15:5d:89:0a:06 brd ff:ff:ff:ff:ff:ff
+    altname enx00155d890a06
+    inet 172.21.0.234/20 brd 172.21.15.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::215:5dff:fe89:a06/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ip link
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 00:15:5d:89:0a:06 brd ff:ff:ff:ff:ff:ff
+    altname enx00155d890a06
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ etho
+
+Command 'etho' not found, did you mean:
+  command 'echo' from deb coreutils-from-gnu (0.0.0~ubuntu25)
+  command 'echo' from deb coreutils-from-uutils (0.0.0~ubuntu25)
+  command 'echo' from deb coreutils-from-busybox (0.0.0~ubuntu25)
+  command 'echo' from deb coreutils-from-toybox (0.0.0~ubuntu25)
+Try: sudo apt install <deb name>
+harsath@LAPTOP-S14MS8L2:~/linux-lab$
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host proto kernel_lo
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc mq state UP group default qlen 1000
+    link/ether 00:15:5d:89:0a:06 brd ff:ff:ff:ff:ff:ff
+    altname enx00155d890a06
+    inet 172.21.0.234/20 brd 172.21.15.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::215:5dff:fe89:a06/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host proto kernel_lo
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc mq state UP group default qlen 1000
+    link/ether 00:15:5d:89:0a:06 brd ff:ff:ff:ff:ff:ff
+    altname enx00155d890a06
+    inet 172.21.0.234/20 brd 172.21.15.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::215:5dff:fe89:a06/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ip route
+default via 172.21.0.1 dev eth0 proto kernel
+172.21.0.0/20 dev eth0 proto kernel scope link src 172.21.0.234
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ping 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=48.5 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.043 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.043 ms
+^C
+--- 127.0.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2020ms
+rtt min/avg/max/mdev = 0.043/16.200/48.514/22.849 ms
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=117 time=19.0 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=117 time=5.80 ms
+^C
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 5.804/12.380/18.957/6.576 ms
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ping google.com
+PING google.com (142.250.207.78) 56(84) bytes of data.
+64 bytes from hkg12s32-in-f14.1e100.net (142.250.207.78): icmp_seq=1 ttl=117 time=5.95 ms
+64 bytes from hkg12s32-in-f14.1e100.net (142.250.207.78): icmp_seq=2 ttl=117 time=5.25 ms
+^C
+--- google.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 5.245/5.598/5.951/0.353 ms
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ nslookup google.com
+Command 'nslookup' not found, but can be installed with:
+sudo apt install bind9-dnsutils
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo apt install bind9-dnsutils
+[sudo: authenticate] Password:
+Installing:
+  bind9-dnsutils
+
+Installing dependencies:
+  bind9-host  bind9-libs  liblmdb0  libmaxminddb0  liburcu8t64  libuv1t64
+
+Suggested packages:
+  mmdb-bin
+
+Summary:
+  Upgrading: 0, Installing: 7, Removing: 0, Not Upgrading: 39
+  Download size: 1761 kB
+  Space needed: 5092 kB / 1024 GB available
+
+Continue? [Y/n] Y
+Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 liblmdb0 amd64 0.9.31-1build2 [49.5 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute/main amd64 libmaxminddb0 amd64 1.12.2-1build2 [18.9 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute/main amd64 liburcu8t64 amd64 0.15.6-1 [64.7 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute/main amd64 libuv1t64 amd64 1.51.0-2ubuntu1 [103 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 bind9-libs amd64 1:9.20.24-1ubuntu0.2 [1312 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 bind9-host amd64 1:9.20.24-1ubuntu0.2 [49.8 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 bind9-dnsutils amd64 1:9.20.24-1ubuntu0.2 [164 kB]
+Fetched 1761 kB in 1s (1753 kB/s)
+Selecting previously unselected package liblmdb0:amd64.
+(Reading database ... 35901 files and directories currently installed.)
+Preparing to unpack .../0-liblmdb0_0.9.31-1build2_amd64.deb ...
+Unpacking liblmdb0:amd64 (0.9.31-1build2) ...
+Selecting previously unselected package libmaxminddb0:amd64.
+Preparing to unpack .../1-libmaxminddb0_1.12.2-1build2_amd64.deb ...
+Unpacking libmaxminddb0:amd64 (1.12.2-1build2) ...
+Selecting previously unselected package liburcu8t64:amd64.
+Preparing to unpack .../2-liburcu8t64_0.15.6-1_amd64.deb ...
+Unpacking liburcu8t64:amd64 (0.15.6-1) ...
+Selecting previously unselected package libuv1t64:amd64.
+Preparing to unpack .../3-libuv1t64_1.51.0-2ubuntu1_amd64.deb ...
+Unpacking libuv1t64:amd64 (1.51.0-2ubuntu1) ...
+Selecting previously unselected package bind9-libs:amd64.
+Preparing to unpack .../4-bind9-libs_1%3a9.20.24-1ubuntu0.2_amd64.deb ...
+Unpacking bind9-libs:amd64 (1:9.20.24-1ubuntu0.2) ...
+Selecting previously unselected package bind9-host.
+Preparing to unpack .../5-bind9-host_1%3a9.20.24-1ubuntu0.2_amd64.deb ...
+Unpacking bind9-host (1:9.20.24-1ubuntu0.2) ...
+Selecting previously unselected package bind9-dnsutils.
+Preparing to unpack .../6-bind9-dnsutils_1%3a9.20.24-1ubuntu0.2_amd64.deb ...
+Unpacking bind9-dnsutils (1:9.20.24-1ubuntu0.2) ...
+Setting up liblmdb0:amd64 (0.9.31-1build2) ...
+Setting up liburcu8t64:amd64 (0.15.6-1) ...
+Setting up libmaxminddb0:amd64 (1.12.2-1build2) ...
+Setting up libuv1t64:amd64 (1.51.0-2ubuntu1) ...
+Setting up bind9-libs:amd64 (1:9.20.24-1ubuntu0.2) ...
+Setting up bind9-host (1:9.20.24-1ubuntu0.2) ...
+Setting up bind9-dnsutils (1:9.20.24-1ubuntu0.2) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.3) ...
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ nslookup google.com
+Server:         10.255.255.254
+Address:        10.255.255.254#53
+
+Non-authoritative answer:
+Name:   google.com
+Address: 172.217.24.142
+Name:   google.com
+Address: 2404:6800:4007:82e::200e
+
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ nslookup github.com
+Server:         10.255.255.254
+Address:        10.255.255.254#53
+
+Non-authoritative answer:
+Name:   github.com
+Address: 20.207.73.82
+
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ nslookup microsoft.com
+Server:         10.255.255.254
+Address:        10.255.255.254#53
+
+Non-authoritative answer:
+Name:   microsoft.com
+Address: 150.171.110.81
+Name:   microsoft.com
+Address: 2603:1061:14:154::1
+
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ss -tulpn
+Netid      State       Recv-Q      Send-Q            Local Address:Port             Peer Address:Port      Process
+udp        UNCONN      0           0                    127.0.0.54:53                    0.0.0.0:*
+udp        UNCONN      0           0                 127.0.0.53%lo:53                    0.0.0.0:*
+udp        UNCONN      0           0                10.255.255.254:53                    0.0.0.0:*
+udp        UNCONN      0           0                     127.0.0.1:323                   0.0.0.0:*
+udp        UNCONN      0           0                     127.0.0.1:323                   0.0.0.0:*
+udp        UNCONN      0           0                         [::1]:323                      [::]:*
+udp        UNCONN      0           0                         [::1]:323                      [::]:*
+tcp        LISTEN      0           4096              127.0.0.53%lo:53                    0.0.0.0:*
+tcp        LISTEN      0           4096                 127.0.0.54:53                    0.0.0.0:*
+tcp        LISTEN      0           1000             10.255.255.254:53                    0.0.0.0:*
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo ss -tulpn
+Netid  State   Recv-Q  Send-Q    Local Address:Port     Peer Address:Port  Process
+udp    UNCONN  0       0            127.0.0.54:53            0.0.0.0:*      users:(("systemd-resolve",pid=2265,fd=19))
+udp    UNCONN  0       0         127.0.0.53%lo:53            0.0.0.0:*      users:(("systemd-resolve",pid=2265,fd=17))
+udp    UNCONN  0       0        10.255.255.254:53            0.0.0.0:*
+udp    UNCONN  0       0             127.0.0.1:323           0.0.0.0:*      users:(("chronyd",pid=311,fd=4))
+udp    UNCONN  0       0             127.0.0.1:323           0.0.0.0:*
+udp    UNCONN  0       0                 [::1]:323              [::]:*
+udp    UNCONN  0       0                 [::1]:323              [::]:*      users:(("chronyd",pid=311,fd=5))
+tcp    LISTEN  0       4096      127.0.0.53%lo:53            0.0.0.0:*      users:(("systemd-resolve",pid=2265,fd=18))
+tcp    LISTEN  0       4096         127.0.0.54:53            0.0.0.0:*      users:(("systemd-resolve",pid=2265,fd=20))
+tcp    LISTEN  0       1000     10.255.255.254:53            0.0.0.0:*
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ 20 - ssh
+^Charsath@LAPTOP-S14MS8L2:~/linux-lab$ 80 - hhtp
+^Charsath@LAPTOP-S14MS8L2:~/linux-lab$ 80 - http
+^Charsath@LAPTOP-S14MS8L2:~/linux-lab$ 443 - https
+^Charsath@LAPTOP-S14MS8L2:~/linux-lab$
