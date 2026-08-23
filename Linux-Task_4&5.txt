@@ -1,0 +1,371 @@
+wsl: Failed to start the systemd user session for 'harsath'. See journalctl for more details.
+harsath@LAPTOP-S14MS8L2:~$ top
+top - 05:14:40 up 31 min,  1 user,  load average: 1.58, 0.75, 0.31
+Tasks:  25 total,   1 running,  24 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.2 sy,  0.0 ni, 89.7 id, 10.1 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   2845.6 total,   2315.9 free,    449.2 used,    154.6 buff/cache
+MiB Swap:   1024.0 total,   1024.0 free,      0.0 used.   2396.5 avail Mem
+ Unknown command - try 'h' for help
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   24216  15256  11408 S   0.0   0.5   0:01.47 systemd
+      2 root      20   0    3180   2208   2072 S   0.0   0.1   0:00.04 init-systemd(Ub
+      9 root      20   0    3180   2044   1940 S   0.0   0.1   0:00.00 init
+     76 root      19  -1   42196  16492  15224 S   0.0   0.6   0:00.29 systemd-journal
+    114 systemd+  20   0   22540  14500  11876 S   0.0   0.5   0:00.11 systemd-resolve
+    121 root      20   0   35324  12188   9124 S   0.0   0.4   0:00.32 systemd-udevd
+    242 root      20   0    2888   1952   1820 S   0.0   0.1   0:00.05 chronyd-starter
+    243 root      20   0    4472   3084   2836 S   0.0   0.1   0:00.01 cron
+    244 message+  20   0    8804   5320   4640 S   0.0   0.2   0:00.12 dbus-daemon
+    249 root      20   0   44092  29576  14440 S   0.0   1.0   0:00.22 networkd-dispat
+    253 root      20   0   18568   9404   8084 S   0.0   0.3   0:00.14 systemd-logind
+    255 root      20   0 1866288  15452  12548 S   0.0   0.5   0:00.14 wsl-pro-service
+    264 root      20   0    3184   1112    980 S   0.0   0.0   0:00.00 SessionLeader
+    265 root      20   0    3200   1124    980 S   0.0   0.0   0:00.00 Relay(268)
+    268 harsath   20   0    6268   5536   3864 S   0.0   0.2   0:00.08 bash
+    270 root      20   0    8648   5444   4600 S   0.0   0.2   0:00.01 login
+    301 syslog    20   0  220548   5604   4648 S   0.0   0.2   0:00.05 rsyslogd
+    304 root      20   0    5492   2712   2532 S   0.0   0.1   0:00.01 agetty
+    307 root      20   0  123456  32552  17948 S   0.0   1.1   0:00.23 unattended-upgr
+    311 _chrony   20   0   20420   6384   5604 S   0.0   0.2   0:00.03 chronyd
+    335 _chrony   20   0   12092   2436   1792 S   0.0   0.1   0:00.00 chronyd
+    477 harsath   20   0   22340  13340  10712 S   0.0   0.5   0:00.18 systemd
+    480 harsath   20   0   22916   4096   2088 S   0.0   0.1   0:00.00 (sd-pam)
+harsath@LAPTOP-S14MS8L2:~$ du
+8       ./linux-lab/backup
+4       ./linux-lab/scripts
+4       ./linux-lab/logs
+36      ./linux-lab
+8       ./.cache/ubuntu-pro
+8       ./.cache/ubuntu-insights/wsl_setup/uploaded
+4       ./.cache/ubuntu-insights/wsl_setup/local
+16      ./.cache/ubuntu-insights/wsl_setup
+8       ./.cache/ubuntu-insights/linux/uploaded
+4       ./.cache/ubuntu-insights/linux/local
+16      ./.cache/ubuntu-insights/linux
+36      ./.cache/ubuntu-insights
+48      ./.cache
+4       ./.config/procps
+16      ./.config/ubuntu-insights
+24      ./.config
+132     .
+harsath@LAPTOP-S14MS8L2:~$ du -f
+error: unexpected argument '-f' found
+
+  tip: to pass '-f' as a value, use '-- -f'
+
+Usage: du [OPTION]... [FILE]...
+       du [OPTION]... --files0-from=F
+
+For more information, try '--help'.
+harsath@LAPTOP-S14MS8L2:~$ du -f *
+error: unexpected argument '-f' found
+
+  tip: to pass '-f' as a value, use '-- -f'
+
+Usage: du [OPTION]... [FILE]...
+       du [OPTION]... --files0-from=F
+
+For more information, try '--help'.
+harsath@LAPTOP-S14MS8L2:~$ df
+Filesystem      1K-blocks      Used  Available Use% Mounted on
+none              1456964         0    1456964   0% /usr/lib/modules/6.18.33.2-microsoft-standard-WSL2
+none              1456964         4    1456960   1% /mnt/wsl
+drivers         207454204 192237344   15216860  93% /usr/lib/wsl/drivers
+/dev/sdd       1055762868   1724980 1000334416   1% /
+none              1456964        32    1456932   1% /mnt/wslg
+none              1456964         0    1456964   0% /usr/lib/wsl/lib
+rootfs            1451204      2772    1448432   1% /init
+none              1456964       504    1456460   1% /run
+none              1456964         0    1456964   0% /run/lock
+none              1456964         0    1456964   0% /run/shm
+none              1456964       100    1456864   1% /mnt/wslg/versions.txt
+none              1456964       100    1456864   1% /mnt/wslg/doc
+C:\             207454204 192237344   15216860  93% /mnt/c
+E:\             153599996  10899424  142700572   8% /mnt/e
+F:\             307198972  49342076  257856896  17% /mnt/f
+G:\             307199996  52257300  254942696  18% /mnt/g
+none                 1024         0       1024   0% /run/credentials/systemd-journald.service
+tmpfs             1456964         0    1456964   0% /tmp
+none                 1024         0       1024   0% /run/credentials/systemd-resolved.service
+none                 1024         0       1024   0% /run/credentials/getty@tty1.service
+tmpfs              291392        12     291380   1% /run/user/1000
+harsath@LAPTOP-S14MS8L2:~$ lscpu
+Architecture:                x86_64
+  CPU op-mode(s):            32-bit, 64-bit
+  Address sizes:             48 bits physical, 48 bits virtual
+  Byte Order:                Little Endian
+CPU(s):                      8
+  On-line CPU(s) list:       0-7
+Vendor ID:                   AuthenticAMD
+  Model name:                AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx
+    CPU family:              23
+    Model:                   24
+    Thread(s) per core:      2
+    Core(s) per socket:      4
+    Socket(s):               1
+    Stepping:                1
+    BogoMIPS:                4191.97
+    Flags:                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr ss
+                             e sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology
+                              tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse
+                             4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_leg
+                             acy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibpb vmmcall fsgsbas
+                             e bmi1 avx2 smep bmi2 rdseed adx smap clflushopt sha_ni xsaveopt xsavec xgetbv1 clzero xsav
+                             eerptr virt_ssbd arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefil
+                             ter pfthreshold v_vmsave_vmload
+Virtualization features:
+  Virtualization:            AMD-V
+  Hypervisor vendor:         Microsoft
+  Virtualization type:       full
+Caches (sum of all):
+  L1d:                       128 KiB (4 instances)
+  L1i:                       256 KiB (4 instances)
+  L2:                        2 MiB (4 instances)
+  L3:                        4 MiB (1 instance)
+NUMA:
+  NUMA node(s):              1
+  NUMA node0 CPU(s):         0-7
+Vulnerabilities:
+  Gather data sampling:      Not affected
+  Ghostwrite:                Not affected
+  Indirect target selection: Not affected
+  Itlb multihit:             Not affected
+  L1tf:                      Not affected
+  Mds:                       Not affected
+  Meltdown:                  Not affected
+  Mmio stale data:           Not affected
+  Old microcode:             Not affected
+  Reg file data sampling:    Not affected
+  Retbleed:                  Mitigation; untrained return thunk; SMT vulnerable
+  Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+  Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+  Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+  Spectre v2:                Mitigation; Retpolines; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affe
+                             cted; BHI Not affected
+  Srbds:                     Not affected
+  Tsa:                       Not affected
+  Tsx async abort:           Not affected
+  Vmscape:                   Not affected
+harsath@LAPTOP-S14MS8L2:~$ cat nproc
+cat: nproc: No such file or directory
+harsath@LAPTOP-S14MS8L2:~$ nproc
+8
+harsath@LAPTOP-S14MS8L2:~$ ls
+linux-lab
+harsath@LAPTOP-S14MS8L2:~$ cd linux-lab/
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls
+application.log  backup  deploy.sh  logs  nohup.out  scripts  server-info.txt  server.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo mount deploy.sh
+[sudo: authenticate] Password:
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password:
+
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ linux --version
+Command 'linux' not found, did you mean:
+  command 'linex' from snap linex (0.1.6)
+See 'snap info <snapname>' for additional versions.
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ uname -r
+6.18.33.2-microsoft-standard-WSL2
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ cat /proc/version
+Linux version 6.18.33.2-microsoft-standard-WSL2 (root@f1bbfb02316b) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 26.04 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04 (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ uptime
+ 05:22:28 up 39 min,  1 user,  load average: 0.02, 0.20, 0.20
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ whoami
+harsath
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ id
+uid=1000(harsath) gid=1000(harsath) groups=1000(harsath),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ getent group
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,harsath
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:
+fax:x:21:
+voice:x:22:
+cdrom:x:24:harsath
+floppy:x:25:
+tape:x:26:
+sudo:x:27:harsath
+audio:x:29:
+dip:x:30:harsath
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+shadow:x:42:
+utmp:x:43:
+video:x:44:
+sasl:x:45:
+plugdev:x:46:harsath
+staff:x:50:
+games:x:60:
+users:x:100:harsath
+nogroup:x:65534:
+systemd-journal:x:999:
+systemd-network:x:998:
+crontab:x:997:
+dhcpcd:x:996:
+messagebus:x:995:
+syslog:x:101:
+input:x:994:
+sgx:x:993:
+clock:x:992:
+kvm:x:991:
+render:x:990:
+systemd-resolve:x:989:
+_chrony:x:988:
+_ssh:x:102:
+landscape:x:103:
+polkitd:x:987:
+admin:x:104:
+netdev:x:105:
+harsath:x:1000:
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ useradd devopsuser
+useradd: Permission denied.
+useradd: cannot lock /etc/passwd; try again later.
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo useradd devopsuser
+[sudo: authenticate] Password:
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo groupadd devopsteam
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo usermod -ag devopsteam devopsuser
+usermod: -a flag is only allowed with the -G flag
+Usage: usermod [options] LOGIN
+
+Options:
+  -a, --append                  append the user to the supplemental GROUPS
+                                mentioned by the -G option without removing
+                                the user from other groups
+  -b, --badname                 allow bad names (DEPRECATED)
+  -c, --comment COMMENT         new value of the GECOS field
+  -d, --home HOME_DIR           new home directory for the user account
+  -e, --expiredate EXPIRE_DATE  set account expiration date to EXPIRE_DATE
+  -f, --inactive INACTIVE       set password inactive after expiration
+                                to INACTIVE
+  -g, --gid GROUP               force use GROUP as new primary group
+  -G, --groups GROUPS           new list of supplementary GROUPS
+  -h, --help                    display this help message and exit
+  -l, --login NEW_LOGIN         new value of the login name
+  -L, --lock                    lock the user account
+  -m, --move-home               move contents of the home directory to the
+                                new location (use only with -d)
+  -o, --non-unique              allow using duplicate (non-unique) UID
+  -p, --password PASSWORD       use encrypted password for the new password
+  -P, --prefix PREFIX_DIR       prefix directory where are located the /etc/* files
+  -r, --remove                  remove the user from only the supplemental GROUPS
+                                mentioned by the -G option without removing
+                                the user from other groups
+  -R, --root CHROOT_DIR         directory to chroot into
+  -s, --shell SHELL             new login shell for the user account
+  -u, --uid UID                 new UID for the user account
+  -U, --unlock                  unlock the user account
+  -v, --add-subuids FIRST-LAST  add range of subordinate uids
+  -V, --del-subuids FIRST-LAST  remove range of subordinate uids
+  -w, --add-subgids FIRST-LAST  add range of subordinate gids
+  -W, --del-subgids FIRST-LAST  remove range of subordinate gids
+  -Z, --selinux-user SEUSER     new SELinux user mapping for the user account
+      --selinux-range SERANGE   new SELinux MLS range for the user account
+
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo usermod -aG devopsteam devopsuser
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ cat /etc/group
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,harsath
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:
+fax:x:21:
+voice:x:22:
+cdrom:x:24:harsath
+floppy:x:25:
+tape:x:26:
+sudo:x:27:harsath
+audio:x:29:
+dip:x:30:harsath
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+shadow:x:42:
+utmp:x:43:
+video:x:44:
+sasl:x:45:
+plugdev:x:46:harsath
+staff:x:50:
+games:x:60:
+users:x:100:harsath
+nogroup:x:65534:
+systemd-journal:x:999:
+systemd-network:x:998:
+crontab:x:997:
+dhcpcd:x:996:
+messagebus:x:995:
+syslog:x:101:
+input:x:994:
+sgx:x:993:
+clock:x:992:
+kvm:x:991:
+render:x:990:
+systemd-resolve:x:989:
+_chrony:x:988:
+_ssh:x:102:
+landscape:x:103:
+polkitd:x:987:
+admin:x:104:
+netdev:x:105:
+harsath:x:1000:
+devopsuser:x:1001:
+devopsteam:x:1002:devopsuser
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ su devopsuser
+Password:
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo passadd devopsuser
+sudo: 'passadd': command not found
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo passwd devopuser
+passwd: user 'devopuser' does not exist
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ sudo passwd devopsuser
+New password:
+Retype new password:
+passwd: password updated successfully
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ su devopsuser
+Password:
+$ ls
+application.log  backup  deploy.sh  logs  nohup.out  scripts  server-info.txt  server.txt
+$ pwd
+/home/harsath/linux-lab
+$ exit
+harsath@LAPTOP-S14MS8L2:~/linux-lab$

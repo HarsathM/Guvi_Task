@@ -1,0 +1,117 @@
+wsl: Failed to start the systemd user session for 'harsath'. See journalctl for more details.
+Welcome to Ubuntu 26.04 LTS (GNU/Linux 6.18.33.2-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Sun Aug 23 04:43:24 UTC 2026
+
+  System load:  1.65                Processes:             33
+  Usage of /:   0.2% of 1006.85GB   Users logged in:       0
+  Memory usage: 17%                 IPv4 address for eth0: 172.21.0.234
+  Swap usage:   0%
+
+
+This message is shown once a day. To disable it please create the
+/home/harsath/.hushlogin file.
+harsath@LAPTOP-S14MS8L2:~$ ped
+Command 'ped' not found, but there are 19 similar ones.
+harsath@LAPTOP-S14MS8L2:~$ pwd
+/home/harsath
+harsath@LAPTOP-S14MS8L2:~$ ls -a
+.  ..  .bash_history  .bash_logout  .bashrc  .cache  .config  .motd_shown  .profile
+harsath@LAPTOP-S14MS8L2:~$ mkdir linux-lab
+harsath@LAPTOP-S14MS8L2:~$ cd linux-lab
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ mkdir scripts logs backup
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls
+backup  logs  scripts
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ vi server.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ vi application.log
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ vi notes.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls
+application.log  backup  logs  notes.txt  scripts  server.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ mv notes.txt student.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls
+application.log  backup  logs  scripts  server.txt  student.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ cp server.txt backup
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls
+application.log  backup  logs  scripts  server.txt  student.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ rm student.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ vi server-info.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ cat server-info.txt
+Server Name: Linux-server-01
+Environment: Development
+Application: Web Application
+Port:8080
+Owner:DevOps Team
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ head -n -3 server-info.txt
+Server Name: Linux-server-01
+Environment: Development
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ tail -n 3 server-info.txt
+Application: Web Application
+Port:8080
+Owner:DevOps Team
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ wc server-info.txt
+  5  11 111 server-info.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ wc -l server-info.txt
+5 server-info.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ wc -w server-info.txt
+11 server-info.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ grep "DevOps" server-info.txt
+Owner:DevOps Team
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ grep "Server" server-info.txt
+Server Name: Linux-server-01
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ cat -n server-info.txt
+     1  Server Name: Linux-server-01
+     2  Environment: Development
+     3  Application: Web Application
+     4  Port:8080
+     5  Owner:DevOps Team
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ vi deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls
+application.log  backup  deploy.sh  logs  scripts  server-info.txt  server.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls -la deploy.sh
+-rw-r--r-- 1 harsath harsath 6 Aug 23 05:00 deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ chmod +x deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls
+application.log  backup  deploy.sh  logs  scripts  server-info.txt  server.txt
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ chmod 7 deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls -la deploy.sh
+-------rwx 1 harsath harsath 6 Aug 23 05:00 deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ chmod 761 deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls -la deploy.sh
+-rwxrw---x 1 harsath harsath 6 Aug 23 05:00 deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ chmod 741 deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ chmod 740 deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ls -la deploy.sh
+-rwxr----- 1 harsath harsath 6 Aug 23 05:00 deploy.sh
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ps -ef
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 04:43 ?        00:00:01 /sbin/init
+root           2       1  0 04:43 hvc0     00:00:00 /init
+root           9       2  0 04:43 hvc0     00:00:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --
+root          73       1  0 04:43 ?        00:00:00 /usr/lib/systemd/systemd-journald
+systemd+     115       1  0 04:43 ?        00:00:00 /usr/lib/systemd/systemd-resolved
+root         120       1  0 04:43 ?        00:00:00 /usr/lib/systemd/systemd-udevd
+root         215       1  0 04:43 ?        00:00:00 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1
+root         216       1  0 04:43 ?        00:00:00 /usr/sbin/cron -f -P
+message+     217       1  0 04:43 ?        00:00:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --syst
+root         225       1  0 04:43 ?        00:00:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root         230       1  0 04:43 ?        00:00:00 /usr/lib/systemd/systemd-logind
+root         264       1  0 04:43 ?        00:00:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-s
+_chrony      268     215  0 04:43 ?        00:00:00 /usr/sbin/chronyd -n -F 1 -x
+root         273       1  0 04:43 tty1     00:00:00 /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/is
+syslog       294       1  0 04:43 ?        00:00:00 /usr/sbin/rsyslogd -n -iNONE
+root         328       2  0 04:43 ?        00:00:00 /init
+root         329     328  0 04:43 ?        00:00:00 /init
+harsath      330     329  0 04:43 pts/0    00:00:00 -bash
+root         331       2  0 04:43 ?        00:00:00 login -- harsath
+_chrony      344     268  0 04:43 ?        00:00:00 /usr/sbin/chronyd -n -F 1 -x
+harsath      497       1  0 04:43 ?        00:00:00 /usr/lib/systemd/systemd --user
+harsath      501     497  0 04:43 ?        00:00:00 (sd-pam)
+harsath      555     331  0 04:43 pts/1    00:00:00 -bash
+harsath     1126     330  0 05:06 pts/0    00:00:00 ps -ef
+harsath@LAPTOP-S14MS8L2:~/linux-lab$ ps -ef | grep sshd
+harsath     1137     330  0 05:06 pts/0    00:00:00 grep --color=auto sshd
+harsath@LAPTOP-S14MS8L2:~/linux-lab$
